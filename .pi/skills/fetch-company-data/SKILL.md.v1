@@ -1,0 +1,314 @@
+---
+name: fetch-company-data
+description: Collect verified financial, business, and market data when a company or ticker is provided for fundamental analysis, valuation, or comparison. Report facts and sources without making investment recommendations.
+---
+
+# Skill: fetch-company-data
+
+## Purpose
+
+Collect reliable financial, business, and market data required for fundamental company analysis.
+
+This skill gathers facts only.
+
+Do NOT:
+
+- Recommend Buy/Hold/Sell
+- Estimate intrinsic value
+- Calculate margin of safety
+- Judge management quality
+- Judge moat strength
+- Perform investment analysis
+
+Return only verified data.
+
+---
+
+## Trigger
+
+Activate when:
+
+- A company is being analyzed
+- A ticker symbol is provided
+- Stock valuation is requested
+- Fundamental analysis is requested
+- Financial metrics are required
+
+Examples:
+
+- Analyze Apple
+- Should I buy Microsoft?
+- Evaluate NVDA
+- Compare Visa and Mastercard
+- Analyze Berkshire Hathaway
+
+---
+
+## Data Sources
+
+Prefer sources in this order:
+
+1. Company Investor Relations
+2. SEC Filings (10-K, 10-Q)
+3. Yahoo Finance
+4. Macrotrends
+5. Morningstar
+6. Company Annual Reports
+
+Cross-check critical figures whenever possible.
+
+If multiple sources differ:
+
+- note discrepancy
+- use most recent source
+- report source used
+
+---
+
+## Step 1: Identify Company
+
+Determine:
+
+- Company Name
+- Ticker Symbol
+- Exchange
+- Country
+- Sector
+- Industry
+
+---
+
+## Step 2: Company Profile
+
+Collect:
+
+- Business Description
+- Main Products
+- Major Revenue Segments
+- Geographic Segments
+- Number of Employees
+- CEO
+- Headquarters
+
+---
+
+## Step 3: Market Data
+
+Collect:
+
+- Current Stock Price
+- 52 Week High
+- 52 Week Low
+- Market Capitalization
+- Enterprise Value
+- Shares Outstanding
+
+---
+
+## Step 4: Income Statement Data
+
+Collect latest available values:
+
+- Revenue
+- Gross Profit
+- Operating Income
+- EBITDA
+- EBIT
+- Net Income
+- Diluted EPS
+
+Also collect:
+
+- Revenue history (5 years)
+- Net income history (5 years)
+- EPS history (5 years)
+
+---
+
+## Step 5: Cash Flow Data
+
+Collect:
+
+- Operating Cash Flow
+- Capital Expenditures
+- Free Cash Flow
+
+Also collect:
+
+- FCF history (5 years)
+
+---
+
+## Step 6: Balance Sheet Data
+
+Collect:
+
+- Cash & Cash Equivalents
+- Short-Term Investments
+- Total Assets
+- Total Liabilities
+- Total Equity
+- Short-Term Debt
+- Long-Term Debt
+- Total Debt
+
+---
+
+## Step 7: Capital Allocation Data
+
+Collect:
+
+- Dividend Yield
+- Dividend History
+- Share Buyback Activity
+- Shares Outstanding Trend (5 years)
+
+---
+
+## Step 8: Profitability Metrics
+
+Collect if directly available:
+
+- ROE
+- ROA
+- ROIC
+- Gross Margin
+- Operating Margin
+- Net Margin
+
+If unavailable:
+
+Return underlying financial data instead.
+
+Do not estimate.
+
+---
+
+## Step 9: Growth Metrics
+
+Collect if directly available:
+
+- Revenue CAGR
+- EPS CAGR
+- Free Cash Flow CAGR
+
+Otherwise provide historical values for calculation.
+
+---
+
+## Step 10: Financial Health
+
+Collect:
+
+- Current Ratio
+- Quick Ratio
+- Debt-to-Equity
+- Interest Coverage Ratio
+
+If unavailable:
+
+Provide the underlying numbers.
+
+---
+
+## Step 11: Analyst & Market Expectations
+
+Collect if available:
+
+- Next Year Revenue Estimate
+- Next Year EPS Estimate
+- Long-Term Growth Estimate
+
+Label clearly as estimates.
+
+---
+
+## Step 12: Competitive Landscape
+
+Collect:
+
+- Top Competitors
+- Market Position
+- Industry Characteristics
+
+Provide factual descriptions only.
+
+---
+
+## Output Format
+
+Return structured JSON.
+
+Example:
+
+```json
+{
+  "company": {
+    "name": "Apple Inc",
+    "ticker": "AAPL",
+    "sector": "Technology",
+    "industry": "Consumer Electronics"
+  },
+  "market_data": {
+    "price": 245.12,
+    "market_cap": "...",
+    "enterprise_value": "..."
+  },
+  "income_statement": {
+    "revenue": "...",
+    "operating_income": "...",
+    "net_income": "...",
+    "eps": "..."
+  },
+  "cash_flow": {
+    "operating_cash_flow": "...",
+    "free_cash_flow": "..."
+  },
+  "balance_sheet": {
+    "cash": "...",
+    "debt": "...",
+    "equity": "..."
+  },
+  "capital_allocation": {
+    "dividend_yield": "...",
+    "buybacks": "..."
+  },
+  "profitability": {
+    "roe": "...",
+    "roic": "...",
+    "gross_margin": "..."
+  },
+  "growth": {
+    "revenue_history_5y": [],
+    "eps_history_5y": [],
+    "fcf_history_5y": []
+  },
+  "competitors": []
+}
+```
+
+---
+
+## Quality Rules
+
+Always distinguish:
+
+- Reported data
+- Calculated data
+- Analyst estimates
+
+Never mix them.
+
+Return "Not Available" rather than making assumptions.
+
+Do not perform investment analysis.
+
+Do not provide recommendations.
+
+Do not calculate intrinsic value.
+
+Do not calculate margin of safety.
+
+Do not generate Buy/Hold/Sell decisions.
+
+This skill is a data provider only.

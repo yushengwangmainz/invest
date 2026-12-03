@@ -1,0 +1,12 @@
+{
+  "name": "financial-metrics",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "financial-metrics.ts",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "^0.74.0"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.0"
+  }
+}

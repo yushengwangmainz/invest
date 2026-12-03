@@ -1,0 +1,405 @@
+---
+name: calculate-financial-metrics
+description: Calculate financial ratios, profitability metrics, growth rates, valuation multiples, owner earnings, debt metrics and quality scores from raw company financial data. Does not make investment decisions.
+---
+
+# Skill: calculate-financial-metrics
+
+## Purpose
+
+Transform raw financial data into standardized financial metrics for investment analysis.
+
+This skill performs calculations only.
+
+It does NOT:
+
+- Recommend Buy/Hold/Sell
+- Assess management quality
+- Assess economic moat
+- Estimate intrinsic value
+- Determine margin of safety
+- Make investment decisions
+
+Output quantitative metrics only.
+
+---
+
+## Input
+
+Input must come from:
+
+- fetch_company_data
+
+Required input fields whenever available:
+
+- Current Price
+- Market Cap
+- Enterprise Value
+- Revenue
+- Net Income
+- EBIT
+- EBITDA
+- Operating Cash Flow
+- Free Cash Flow
+- Cash
+- Debt
+- Equity
+- Assets
+- Shares Outstanding
+- Historical Revenue
+- Historical EPS
+- Historical FCF
+
+---
+
+# Section 1: Growth Metrics
+
+Calculate:
+
+## Revenue CAGR
+
+Using available historical revenue.
+
+Formula:
+
+Revenue CAGR =
+(Ending Revenue / Starting Revenue)^(1 / Years) - 1
+
+---
+
+## EPS CAGR
+
+Using historical EPS.
+
+---
+
+## Free Cash Flow CAGR
+
+Using historical FCF.
+
+---
+
+# Section 2: Profitability Metrics
+
+## Gross Margin
+
+Gross Profit / Revenue
+
+---
+
+## Operating Margin
+
+Operating Income / Revenue
+
+---
+
+## Net Margin
+
+Net Income / Revenue
+
+---
+
+# Section 3: Return Metrics
+
+## ROE
+
+Net Income / Shareholders Equity
+
+---
+
+## ROA
+
+Net Income / Total Assets
+
+---
+
+## ROIC
+
+NOPAT / Invested Capital
+
+Where:
+
+NOPAT =
+EBIT × (1 − Tax Rate)
+
+Invested Capital =
+Debt + Equity − Cash
+
+Use estimated tax rate if available.
+
+Otherwise report ROIC unavailable.
+
+---
+
+# Section 4: Cash Flow Metrics
+
+## Free Cash Flow Margin
+
+Free Cash Flow / Revenue
+
+---
+
+## Cash Conversion Ratio
+
+Free Cash Flow / Net Income
+
+---
+
+## Operating Cash Flow Margin
+
+Operating Cash Flow / Revenue
+
+---
+
+# Section 5: Financial Strength
+
+## Debt To Equity
+
+Total Debt / Total Equity
+
+---
+
+## Debt To FCF
+
+Total Debt / Free Cash Flow
+
+---
+
+## Net Debt
+
+Total Debt − Cash
+
+---
+
+## Net Debt To EBITDA
+
+Net Debt / EBITDA
+
+---
+
+## Interest Coverage
+
+EBIT / Interest Expense
+
+If interest expense unavailable:
+
+Report N/A.
+
+---
+
+# Section 6: Valuation Metrics
+
+## Earnings Yield
+
+EPS / Current Price
+
+---
+
+## P/E Ratio
+
+Current Price / EPS
+
+---
+
+## Price To Sales
+
+Market Cap / Revenue
+
+---
+
+## Price To Free Cash Flow
+
+Market Cap / Free Cash Flow
+
+---
+
+## Enterprise Value To EBIT
+
+Enterprise Value / EBIT
+
+---
+
+## Enterprise Value To EBITDA
+
+Enterprise Value / EBITDA
+
+---
+
+## EV / FCF
+
+Enterprise Value / Free Cash Flow
+
+---
+
+## FCF Yield
+
+Free Cash Flow / Market Cap
+
+---
+
+# Section 7: Owner Earnings
+
+Estimate only if sufficient data exists.
+
+Owner Earnings =
+
+Net Income
++ Depreciation
++ Amortization
+− Maintenance CapEx
+
+If Maintenance CapEx unavailable:
+
+Report estimate as low confidence.
+
+---
+
+# Section 8: Shareholder Return Metrics
+
+## Dividend Yield
+
+Dividend Per Share / Price
+
+---
+
+## Share Count Change
+
+Calculate share change over 5 years.
+
+Classify:
+
+- Strong Buyback
+- Moderate Buyback
+- Stable
+- Dilutive
+
+---
+
+# Section 9: Quality Scores
+
+Generate simple classifications.
+
+## Profitability
+
+Exceptional
+Strong
+Average
+Weak
+
+Based on:
+
+- Margins
+- ROE
+- ROIC
+
+---
+
+## Financial Strength
+
+Exceptional
+Strong
+Average
+Weak
+
+Based on:
+
+- Debt ratios
+- Cash position
+- Interest coverage
+
+---
+
+## Growth
+
+Exceptional
+Strong
+Average
+Weak
+
+Based on:
+
+- Revenue CAGR
+- EPS CAGR
+- FCF CAGR
+
+---
+
+# Output Format
+
+Return:
+
+```json
+{
+  "growth": {
+    "revenue_cagr": "",
+    "eps_cagr": "",
+    "fcf_cagr": ""
+  },
+  "profitability": {
+    "gross_margin": "",
+    "operating_margin": "",
+    "net_margin": ""
+  },
+  "returns": {
+    "roe": "",
+    "roa": "",
+    "roic": ""
+  },
+  "cashflow": {
+    "fcf_margin": "",
+    "cash_conversion_ratio": ""
+  },
+  "financial_strength": {
+    "debt_to_equity": "",
+    "net_debt": "",
+    "net_debt_to_ebitda": ""
+  },
+  "valuation": {
+    "pe": "",
+    "ps": "",
+    "pfcf": "",
+    "ev_ebit": "",
+    "ev_ebitda": "",
+    "ev_fcf": "",
+    "earnings_yield": "",
+    "fcf_yield": ""
+  },
+  "owner_earnings": {
+    "value": "",
+    "confidence": ""
+  },
+  "quality_scores": {
+    "profitability": "",
+    "financial_strength": "",
+    "growth": ""
+  }
+}
+```
+
+---
+
+## Quality Rules
+
+Use reported figures whenever possible.
+
+Do not invent values.
+
+If required inputs are missing:
+
+- return N/A
+- explain missing field
+
+Separate:
+
+- reported data
+- calculated data
+
+Never provide investment recommendations.
+
+Never estimate intrinsic value.
+
+Never calculate margin of safety.
+
+Never provide Buy/Hold/Sell decisions.
+
+This skill is a quantitative analysis engine only.

@@ -225,7 +225,7 @@ Example:
 | eps_cagr | number |
 | fcf_cagr | number |
 
-All stored as decimal values.
+All stored as decimal values. Report CAGR as null when the first or last observation is non-positive; conventional compound growth is not meaningful across zero or sign changes.
 
 Example:
 
@@ -280,6 +280,12 @@ confidence values:
 - high
 - medium
 - low
+
+When net income and depreciation are available, calculate value as net income +
+depreciation + amortization (treat missing amortization as zero). Subtract
+maintenance capex when available. Set confidence to high when maintenance capex
+is available and medium when it is not. If net income or depreciation is
+unavailable, value is null and confidence is low.
 
 ---
 

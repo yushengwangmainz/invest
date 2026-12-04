@@ -12,17 +12,12 @@ export default function financialMetricsExtension(
     label: "Financial Metrics",
 
     description:
-      "Calculate financial ratios, growth rates, valuation metrics, cash flow metrics, ROIC, owner earnings and quality scores from raw company financial data.",
+      "Calculate financial metrics from raw_data.json. Provide its absolute path; computed_data.json is written beside it.",
 
     parameters: Type.Object({
-      financialData: Type.Object(
-        {},
-        {
-          additionalProperties: true,
-          description:
-            "Raw company financial data collected from Yahoo Finance, SEC filings or other sources.",
-        },
-      ),
+      raw_data_path: Type.String({
+        description: "Absolute path to raw_data.json.",
+      }),
     }),
 
     async execute(_toolCallId, params) {
@@ -33,10 +28,9 @@ export default function financialMetricsExtension(
 
       try {
         const output = execFileSync(
-          "python3",
-          [scriptPath],
+          "python",
+          [scriptPath, params.raw_data_path],
           {
-            input: JSON.stringify(params.financialData),
             encoding: "utf8",
             maxBuffer: 10 * 1024 * 1024,
           },

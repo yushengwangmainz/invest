@@ -4,6 +4,7 @@ import json
 import math
 import sys
 from copy import deepcopy
+from pathlib import Path
 from datetime import datetime, timezone
 
 
@@ -55,7 +56,7 @@ def cagr(values):
     end = values[-1]
     periods = len(values) - 1
 
-    if start <= 0:
+    if start <= 0 or end <= 0:
         return None
 
     try:
@@ -99,6 +100,7 @@ def empty_schema():
         "competitive_landscape": {},
         "metadata": {
             "schema_version": SCHEMA_VERSION,
+            "generated_by": "financial-metrics",
             "generated_at": datetime.now(
                 timezone.utc
             ).isoformat(),
@@ -134,6 +136,9 @@ def calculate_metrics(raw):
     )
     free_cash_flow = cashflow.get(
         "free_cash_flow"
+    )
+    maintenance_capex = cashflow.get(
+        "maintenance_capex"
     )
 
     cash = balance.get("cash")
@@ -404,7 +409,11 @@ def calculate_metrics(raw):
             + (amortization or 0)
         )
 
-        confidence = "medium"
+        if maintenance_capex is not None:
+            owner_earnings -= maintenance_capex
+            confidence = "high"
+        else:
+            confidence = "medium"
 
     result["owner_earnings"] = {
         "value": owner_earnings,
@@ -472,24 +481,19 @@ def main():
             "Usage: python3 calculate_financial_metrics.py raw_data.json"
         )
 
-    raw_data_path = sys.argv[1]
+    raw_data_path = Path(sys.argv[1])
+    if not raw_data_path.is_absolute():
+        raise SystemExit("raw_data_path must be an absolute path")
+    raw_data_path = raw_data_path.resolve()
 
-    with open(
-        raw_data_path,
-        "r",
-        encoding="utf-8",
-    ) as f:
+    with raw_data_path.open("r", encoding="utf-8") as f:
         raw = json.load(f)
 
     computed = calculate_metrics(raw)
 
-    output_path = "computed_data.json"
+    output_path = raw_data_path.parent / "computed_data.json"
 
-    with open(
-        output_path,
-        "w",
-        encoding="utf-8",
-    ) as f:
+    with output_path.open("w", encoding="utf-8") as f:
         json.dump(
             computed,
             f,
@@ -501,9 +505,11 @@ def main():
         json.dumps(
             {
                 "computed_data_path":
-                    output_path,
+                    str(output_path.resolve()),
                 "schema_version":
                     SCHEMA_VERSION,
+                "generated_by":
+                    "financial-metrics"    
             }
         )
     )

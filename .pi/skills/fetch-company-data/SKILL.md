@@ -99,7 +99,21 @@ When multiple sources disagree:
 
 Do not silently reconcile conflicting values.
 
+## Data Retrieval Tools
+
+Use only tools actually available in the current session; do not assume a tool exists.
+
+Use `bash` with `curl`/Python `urllib` for public HTTP sources, subject to network access and rate limits. Use `read` to inspect local source files and `write` to save `raw_data.json`.
+
+When using `curl`, include --ssl-revoke-best-effort; never use -k or --insecure.
+
+Record the URLs actually consulted. Never claim a source was consulted merely because its URL is known. If no network-capable retrieval method is available, stop and report that data collection could not be completed; do not fabricate or silently leave the dataset looking complete.
+
 ---
+
+## Run Folder
+
+Before saving data, resolve the canonical stock ticker (use the supplied ticker or identify it from the company name). Under the current workspace root, create/reuse `<TICKER>/` and create a fresh run folder named with the current local time as `yyyy-MM-dd HH-mm-ss` (24-hour clock). Windows paths cannot contain `:`, so use hyphens; if that exact folder already exists, append `-01`, `-02`, etc. to avoid overwriting a run. Keep every generated file for this analysis in that run folder.
 
 ## Step 1: Identify Company
 
@@ -499,6 +513,8 @@ Store all consulted URLs whenever possible.
 
 ## Step 17: Save Output
 
+Write `raw_data.json` to the run folder created above. Return its absolute path and the absolute run-folder path. Downstream phases must use the absolute file path, not a basename or reconstructed dataset.
+
 Validate output against:
 
 ```text
@@ -517,7 +533,7 @@ Ensure metadata contains:
 Create:
 
 ```text
-raw_data.json
+<TICKER>/<yyyy-MM-dd HH-mm-ss>/raw_data.json
 ```
 
 The file becomes the authoritative source dataset for all downstream processing.
@@ -526,7 +542,8 @@ Return only:
 
 ```json
 {
-  "raw_data_path": "raw_data.json",
+  "run_dir": "<absolute run-folder path>",
+  "raw_data_path": "<absolute path to raw_data.json>",
   "schema_version": "1.0",
   "generated_by": "fetch-company-data"
 }
